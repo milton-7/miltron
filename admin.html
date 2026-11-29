@@ -15,7 +15,7 @@ svg{width:18px;height:18px}
 .gate{min-height:100svh;display:grid;place-items:center;padding:1.5rem}
 .box{background:var(--navy2);border:1px solid var(--line);border-radius:22px;padding:1.5rem;display:grid;gap:1rem}
 .gate .box{width:min(420px,100%);padding:2rem}
-label{display:block;font-weight:700;font-size:.9rem;margin-bottom:.3rem;color:#cfd8ee}
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:.3rem;color:#c4cfe8}
 input,textarea,select{width:100%;padding:.75rem 1rem;border:0;border-radius:12px;font:inherit;background:#fff;color:var(--navy)}
 input[type=checkbox]{width:auto}input[type=range]{padding:0}
 .btn{display:inline-flex;align-items:center;gap:.4rem;border:2px solid transparent;border-radius:999px;padding:.6rem 1.1rem;font:700 .92rem var(--b);cursor:pointer;background:var(--yellow);color:var(--navy)}
@@ -24,7 +24,7 @@ input[type=checkbox]{width:auto}input[type=range]{padding:0}
 .app{display:grid;grid-template-columns:270px 1fr;min-height:100svh}
 aside{background:#071430;padding:1.2rem;border-right:1px solid var(--line);position:sticky;top:0;height:100svh;overflow:auto}
 aside b{font:800 1.2rem var(--h);letter-spacing:.04em;display:block;margin-bottom:1rem}
-#nav{display:grid;gap:.3rem}#nav button{display:flex;gap:.6rem;align-items:center;background:none;border:0;color:#cfd8ee;padding:.65rem .8rem;border-radius:12px;font:inherit;cursor:pointer;text-align:left}
+#nav{display:grid;gap:.3rem}#nav button{display:flex;gap:.6rem;align-items:center;background:none;border:0;color:#c4cfe8;padding:.65rem .8rem;border-radius:12px;font:inherit;cursor:pointer;text-align:left}
 #nav button[aria-current=true]{background:var(--yellow);color:var(--navy);font-weight:700}
 main{padding:1.5rem clamp(1rem,3vw,2.5rem) 3rem;min-width:0}
 .two{display:grid;gap:1.2rem;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;margin-top:1.2rem}
@@ -32,9 +32,18 @@ main{padding:1.5rem clamp(1rem,3vw,2.5rem) 3rem;min-width:0}
 .row{display:flex;gap:.6rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.7rem 0;border-bottom:1px solid var(--line)}
 .acts{display:flex;gap:.4rem;flex-wrap:wrap}.tag{font-size:.8rem;border-radius:999px;padding:.1rem .6rem;background:rgba(255,210,31,.15);color:var(--yellow)}
 .pv{aspect-ratio:4/3;background:#0a1a3a;border-radius:14px;overflow:hidden}.pv img{width:100%;height:100%}
-.note{font-size:.875rem;color:#9fb0d6}
+.note{font-size:.875rem;color:#c4cfe8}
 @media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto}#nav{display:flex;overflow-x:auto}#nav button{flex:none}.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* tema sóbrio: um único azul de destaque, sem amarelo */
+.btn{background:var(--blue);color:#fff;border-radius:10px}
+.btn.o{background:none;border-color:rgba(255,255,255,.4);color:#fff}
+.btn.r{background:none;border-color:#ff8a8a;color:#ff8a8a}
+#nav button[aria-current=true]{background:var(--blue);color:#fff}
+.kpi b{color:#fff}.msg{color:#c4cfe8}
+.tag{background:rgba(255,255,255,.12);color:#c4cfe8}
+:focus-visible{outline-color:#6ea8ff}
+.box{border-radius:14px}.kpi{border-radius:12px}
 </style>
 </head>
 <body>
@@ -62,11 +71,11 @@ const CATS=["Publicidade","Projetos","Produtos","Tecnologia","Institucional"],LV
 const PUB=["published","Visível no site","check"];
 const SEC={
  dashboard:["Dashboard","layout-dashboard"],
- services:["Gestão de serviços","wrench",{t:"site_items",flt:{type:"service"},ti:"name",f:[["name","Nome","text"],["description","Descrição","area"],["tags","Etiquetas (separadas por vírgula)","tags"],["status","Estado","text"],PUB]}],
- products:["Gestão de produtos","package",{t:"site_items",flt:{type:"product"},ti:"name",f:[["name","Nome","text"],["description","Descrição","area"],["tags","Funcionalidades (separadas por vírgula)","tags"],["status","Estado","text"],PUB]}],
- projects:["Gestão de projetos","folder-kanban",{t:"site_items",flt:{type:"project"},ti:"name",f:[["name","Nome","text"],["description","Descrição","area"],["tags","Tecnologias (separadas por vírgula)","tags"],["status","Estado","text"],PUB]}],
- courses:["Gestão de cursos","graduation-cap",{t:"courses",ti:"title",f:[["title","Título","text"],["description","Descrição","area"],["category","Categoria","text"],["level","Nível","sel",LV],["duration","Duração (se disponível)","text"],["syllabus","Conteúdo programático (uma linha por tópico)","area"],["enrol","Informações de inscrição","text"],["status","Estado (ex.: Em preparação)","text"],PUB]}],
- lessons:["Gestão de aulas","book-open",{t:"lessons",ti:"title",f:[["course_id","Curso","fk"],["title","Título","text"],["content","Texto da aula","area"],["video_path","Vídeo MP4 (privado, só alunos com conta)","file",{b:"aulas",priv:1,acc:"video/mp4"}],PUB]}],
+ services:["Gestão de serviços","wrench",{t:"site_items",flt:{type:"service"},ti:"name",f:[["name","Nome","text"],["description","Descrição","area"],["tags","Etiquetas (separadas por vírgula)","tags"],["status","Estado","text"],["image","Imagem","file",{b:"media",acc:"image/*"}],["link_url","Ligação para saber mais (https://…)","url"],PUB]}],
+ products:["Gestão de produtos","package",{t:"site_items",flt:{type:"product"},ti:"name",f:[["name","Nome","text"],["description","Descrição","area"],["tags","Funcionalidades (separadas por vírgula)","tags"],["status","Estado","text"],["image","Imagem","file",{b:"media",acc:"image/*"}],["link_url","Ligação para saber mais (https://…)","url"],PUB]}],
+ projects:["Gestão de projetos","folder-kanban",{t:"site_items",flt:{type:"project"},ti:"name",f:[["name","Nome","text"],["description","Descrição","area"],["tags","Tecnologias (separadas por vírgula)","tags"],["status","Estado","text"],["image","Imagem","file",{b:"media",acc:"image/*"}],["link_url","Ligação para saber mais (https://…)","url"],PUB]}],
+ courses:["Gestão de cursos","graduation-cap",{t:"courses",ti:"title",f:[["title","Título","text"],["description","Descrição","area"],["category","Categoria","text"],["level","Nível","sel",LV],["duration","Duração (se disponível)","text"],["syllabus","Conteúdo programático (uma linha por tópico)","area"],["enrol","Informações de inscrição","text"],["status","Estado (ex.: Em preparação)","text"],["image","Imagem","file",{b:"media",acc:"image/*"}],PUB]}],
+ lessons:["Gestão de aulas","book-open",{t:"lessons",ti:"title",f:[["course_id","Curso","fk"],["title","Título","text"],["content","Texto da aula","area"],["video_path","Vídeo MP4 (privado, só alunos com conta)","file",{b:"aulas",priv:1,acc:"video/mp4"}],,["link_url","Ligação externa para alunos (YouTube ou outra plataforma, https://…)","url"],PUB]}],
  videos:["Gestão de vídeos","clapperboard",{t:"videos",ti:"title",f:[["title","Título","text"],["description","Descrição","area"],["category","Categoria","sel",CATS],["src","Ficheiro MP4","file",{b:"media",acc:"video/mp4"}],["thumb","Miniatura","file",{b:"media",acc:"image/*"}],PUB]}],
  hero:["Imagem principal","image"],
  contacts:["Gestão de contactos","contact",{key:"contact",f:[["whatsapp","WhatsApp (só números, com indicativo)"],["email","Email"],["phone","Telefone"],["facebook","Facebook (https://…)"],["instagram","Instagram (https://…)"],["linkedin","LinkedIn (https://…)"],["youtube","YouTube (https://…)"]]}],
@@ -87,7 +96,7 @@ function gate(t){$("#gate").hidden=false;$("#app").hidden=true;$("#lm").textCont
 async function logout(){await sb.auth.signOut();$("#pw").value="";gate("Sessão terminada.")}
 /* navegação */
 Object.entries(SEC).forEach(([k,s])=>{const b=E("button");b.type="button";b.append(ic(s[1]),document.createTextNode(s[0]));b.onclick=()=>go(k);b.dataset.k=k;$("#nav").append(b)});
-{const v=E("a");v.href="index.html";v.style.cssText="display:flex;gap:.6rem;align-items:center;color:#cfd8ee;padding:.65rem .8rem;text-decoration:none";v.append(ic("globe"),document.createTextNode("Ver o site"));$("#nav").append(v)}
+{const v=E("a");v.href="index.html";v.style.cssText="display:flex;gap:.6rem;align-items:center;color:#c4cfe8;padding:.65rem .8rem;text-decoration:none";v.append(ic("globe"),document.createTextNode("Ver o site"));$("#nav").append(v)}
 {const b=E("button");b.type="button";b.append(ic("log-out"),document.createTextNode("Terminar sessão"));b.onclick=logout;$("#nav").append(b)}
 async function go(k){cur=k;editId=null;say("");const s=SEC[k];$("#ttl").textContent=s[0];
  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.k===k));
@@ -133,7 +142,7 @@ async function save(s){const o={...(s.flt||{})};
   else if(t==="file"){if(i.files[0]){say("A carregar ficheiro…");const fl=i.files[0],p=crypto.randomUUID()+"-"+fl.name.replace(/[^\w.-]/g,"_");
    const {error}=await sb.storage.from(x.b).upload(p,fl);if(error){say("Não foi possível carregar o ficheiro. Verifique o tamanho (máx. 50 MB no plano gratuito).");return}
    o[k]=x.priv?p:sb.storage.from(x.b).getPublicUrl(p).data.publicUrl}}
-  else o[k]=i.value.trim()}
+  else{o[k]=i.value.trim();if(t==="url"&&o[k]&&!o[k].startsWith("https://")){say("As ligações devem começar por https://");return}}}
  if(!o[s.ti]||o[s.ti].length<2){say("Preencha o título ou nome.");return}
  let r;if(editId)r=await sb.from(s.t).update(o).eq("id",editId);else r=await sb.from(s.t).insert({...o,position:rows.length});
  if(r.error){say("Não foi possível guardar. Verifique os campos e a sua permissão.");return}

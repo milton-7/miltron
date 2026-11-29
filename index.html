@@ -34,7 +34,7 @@ section{padding:5rem 0}
 #admin .grid{align-items:start}
 .panelbox{background:var(--navy2);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:1.4rem;display:grid;gap:.9rem}
 .panelbox input,.panelbox textarea,.panelbox select{background:#fff;color:var(--navy);width:100%;padding:.75rem 1rem;border:0;border-radius:12px;font:inherit}
-.panelbox label{color:#cfd8ee}
+.panelbox label{color:#c4cfe8}
 .irow{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.1)}
 .irow button{background:none;border:1px solid #ff8a8a;color:#ff8a8a;border-radius:999px;padding:.3rem .8rem;cursor:pointer;font:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -63,7 +63,7 @@ header{position:fixed;inset:0 0 auto;z-index:20;background:rgba(10,26,58,.92);ba
 .logo{font:800 1.35rem var(--h);color:#fff;text-decoration:none;display:flex;align-items:center;gap:.5rem;letter-spacing:.04em}
 .logo svg{width:26px;height:26px}
 nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0}
-nav a{color:#cfd8ee;text-decoration:none;font-weight:500;font-size:.95rem}
+nav a{color:#c4cfe8;text-decoration:none;font-weight:500;font-size:.95rem}
 nav a:hover{color:var(--yellow)}
 .menu{display:none;background:none;border:0;color:#fff;padding:.5rem;cursor:pointer}
 .menu svg{width:28px;height:28px}
@@ -109,17 +109,17 @@ details .more ul{margin:.5rem 0 0;padding-left:1.2rem;color:var(--grey)}
 details[open] .tog::after{content:"Ver menos"}details:not([open]) .tog::after{content:"Ver detalhes"}
 /* products */
 .dark{background:var(--navy);color:#fff}
-.dark .head p{color:#b9c6e4}
+.dark .head p{color:#c4cfe8}
 .prod{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;background:var(--navy2);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:2rem}
 .tag{display:inline-block;background:rgba(255,210,31,.14);color:var(--yellow);border-radius:999px;padding:.25rem .8rem;font-size:.82rem;font-weight:700;margin-bottom:1rem}
 .prod ul{padding-left:1.2rem;color:#c4cfe8}
 .prod li{margin-bottom:.3rem}
-.note{font-size:.88rem;color:#9fb0d6}
+.note{font-size:.88rem;color:#c4cfe8}
 .chat{background:#0a1a3a;border-radius:22px;padding:1.2rem;border:1px solid rgba(46,123,255,.5)}
 .msg{max-width:82%;padding:.6rem .9rem;border-radius:14px;font-size:.9rem;margin-bottom:.6rem}
 .msg.u{background:#1d3a78;border-bottom-left-radius:4px}
 .msg.b{background:var(--yellow);color:var(--navy);margin-left:auto;border-bottom-right-radius:4px}
-.chat small{display:block;text-align:center;color:#8da0cc;margin-top:.4rem}
+.chat small{display:block;text-align:center;color:#c4cfe8;margin-top:.4rem}
 @media(max-width:800px){.prod{grid-template-columns:1fr;padding:1.4rem}}
 /* about */
 .about{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem}
@@ -154,7 +154,7 @@ input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#d33}
 .ok.show{display:block}
 @media(max-width:800px){.contact{grid-template-columns:1fr}}
 /* footer */
-footer{background:var(--navy);color:#b9c6e4;padding:3.5rem 0 2rem}
+footer{background:var(--navy);color:#c4cfe8;padding:3.5rem 0 2rem}
 .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
 footer h4{color:#fff;margin:0 0 .8rem;font-family:var(--h)}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
@@ -218,6 +218,71 @@ section{padding:var(--sec) 0}
 @media(max-width:1080px){.menu{display:block}nav{position:absolute;top:100%;left:0;right:0;background:var(--navy);padding:1rem 1.25rem 1.5rem;display:none;border-top:1px solid rgba(255,255,255,.1)}nav.open{display:block}nav ul{flex-direction:column;gap:1rem;margin-bottom:1.2rem}nav a{font-size:1.1rem}#h-home .bar>.nav-cta{display:none}}
 @media(min-width:1081px){nav ul{gap:1.1rem}nav a{font-size:.9rem}}
 .ico svg{width:28px;height:28px}
+.thumb{overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.simg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:1rem;display:block}
+@media(min-width:901px){
+.hx.hasimg{min-height:700px;padding:7.5rem 0 4rem;align-items:center}
+.hx.hasimg::before{display:none}
+.hx-art.hasimg{position:absolute;z-index:2;inset:7rem max(1.25rem,calc((100% - 1180px)/2)) 4rem auto;width:min(42%,500px);height:auto;aspect-ratio:auto;margin:0;opacity:1}
+.hx.hasimg .hx-in{justify-content:center;gap:2rem}
+.hx.hasimg .hx-txt,.hx.hasimg .hx-card{max-width:52%}
+.hx.hasimg .hx-card{align-self:flex-start}
+.hx.hasimg .heroimg{width:100%;height:100%}
+}
+.hx.hasimg>.hx-art.hasimg{position:absolute;inset:0;width:auto;height:auto;margin:0;aspect-ratio:auto;order:0;z-index:0;opacity:1}
+.hx.hasimg>.hx-art.hasimg .heroimg{width:100%;height:100%;object-fit:cover!important;border:0;border-radius:0;box-shadow:none;filter:brightness(.72) saturate(.9)}
+.hx.hasimg::before{display:block!important;z-index:1;background:linear-gradient(90deg,rgba(10,26,58,.92) 0%,rgba(10,26,58,.74) 45%,rgba(10,26,58,.4) 100%)}
+.hx.hasimg{min-height:640px}
+.hx.hasimg .hx-txt{max-width:40rem}.hx.hasimg .hx-card{max-width:380px;align-self:flex-start}
+@media(max-width:900px){.hx.hasimg::before{background:linear-gradient(180deg,rgba(10,26,58,.82),rgba(10,26,58,.7))}.hx.hasimg .hx-card{max-width:none;align-self:stretch}.hx.hasimg .hx-txt{max-width:none}}
+.pillars{padding:0;margin-top:-2.2rem;position:relative;z-index:3}
+.pillars .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.pillar{display:flex;gap:1rem;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem;text-decoration:none;color:var(--navy);box-shadow:0 12px 28px rgba(10,26,58,.12);transition:transform .25s,border-color .25s}
+.pillar:hover{transform:translateY(-3px);border-color:var(--blue)}
+.pillar .ico{margin:0;flex:none}.pillar h3{font-size:1rem;margin:0 0 .15rem}.pillar p{margin:0;font-size:.875rem;color:var(--grey)}
+.band{background:var(--navy);color:#fff;padding:2.5rem 0}
+.band .wrap{display:flex;gap:1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.band h2{font-size:var(--fs-h2);margin:0 0 .3rem}.band p{margin:0;color:#c4cfe8}
+@media(max-width:900px){
+.pillars{margin-top:-1rem}.pillars .wrap{grid-template-columns:1fr}
+.hx{padding:6rem 0 3rem;min-height:0}
+.hx h1{font-size:clamp(1.9rem,8.2vw,2.6rem);line-height:1.12}
+.hx-d{font-size:1rem;max-width:none}
+.hx .cta{display:grid;grid-template-columns:1fr;gap:.7rem}.hx .cta .btn{justify-content:center;width:100%}
+.hx-stats{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid rgba(255,255,255,.16);border-radius:16px;overflow:hidden;margin-top:1.8rem;background:rgba(16,36,79,.6)}
+.hx-stats>div{padding:1rem}.hx-stats>div+div{border-left:1px solid rgba(255,255,255,.16)}
+.hx-stats b{font-size:2rem}.hx-stats span{font-size:.875rem;display:block;margin-top:.2rem}
+.band .btn{width:100%;justify-content:center}
+}
+.hx-fx{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.85}
+.hx-fx svg{width:100%;height:100%}
+.fx-pulse path{stroke-dasharray:26 260;animation:fxflow 5s linear infinite}
+.fx-pulse path:nth-child(2){animation-duration:6.5s;animation-delay:-2s}
+.fx-pulse path:nth-child(3){animation-duration:7s;animation-delay:-4s}
+.fx-pulse path:nth-child(4){animation-duration:4.5s;animation-delay:-1s}
+@keyframes fxflow{to{stroke-dashoffset:-286}}
+.fx-node{animation:fxblink 3s ease-in-out infinite}
+@keyframes fxblink{50%{opacity:.35}}
+@media(max-width:900px){.hx-fx{opacity:.4}}
+@media(prefers-reduced-motion:reduce){.fx-pulse path,.fx-node{animation:none}}
+.head h2::after{content:"";display:block;width:72px;height:4px;margin-top:.7rem;border-radius:4px;background:linear-gradient(90deg,var(--yellow) 0 55%,var(--blue) 55%)}
+.dark,.band{background-image:radial-gradient(circle at 1px 1px,rgba(46,123,255,.22) 1px,transparent 0);background-size:26px 26px}
+.card:hover,.pillar:hover{box-shadow:0 0 0 1px rgba(46,123,255,.5),0 14px 34px rgba(46,123,255,.18)}
+.ico{box-shadow:0 0 0 1px rgba(46,123,255,.45),0 0 16px rgba(46,123,255,.3)}
+/* tema sóbrio: azul-marinho, branco, cinzento e um único azul de destaque; amarelo só nos botões principais */
+.hx-stats span{color:#c4cfe8}.hx-card strong{color:#fff}
+.tag{background:rgba(255,255,255,.1);color:#c4cfe8}
+.head h2::after{width:48px;height:3px;background:var(--blue)}
+.hx-fx{opacity:.6}.hx-fx .fx-pulse{stroke:#6ea8ff}.hx-fx svg>path{fill:#6ea8ff;opacity:.5}
+.ico svg{stroke:#fff}.ico{box-shadow:none}
+.card:hover,.pillar:hover{box-shadow:0 14px 30px rgba(10,26,58,.12);border-color:var(--blue)}
+.dark,.band{background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 0)}
+.vplay{background:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.22)}.vplay svg{fill:var(--navy)}
+.vtabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.prod .btn-y,#slessons .btn-y,#sauth .btn-y{background:var(--blue);color:#fff}
+.hx-go{background:var(--blue)}.hx-go svg{stroke:#fff}
+nav a:hover,footer a:hover{color:#fff}
+.card,.prod,.vcard,.hx-card,.gcard,.pillar,.panelbox,form{border-radius:14px}
+.btn{border-radius:10px}
 </style>
 </head>
 <body>
@@ -235,6 +300,7 @@ section{padding:var(--sec) 0}
 
 <main id="v-home">
 <section class="hx" id="inicio">
+<div class="hx-fx" aria-hidden="true"><svg viewBox="0 0 1200 700" preserveAspectRatio="xMaxYMid slice"><g fill="none" stroke="#2e7bff" stroke-width="1.5" opacity=".55"><path d="M520 120H700l60 60h200l60-60h160"/><path d="M600 330H780l50-50h180l60 60h130"/><path d="M540 520H720l70-70h220l50 50h150"/><path d="M700 120V330M960 180V280M780 330V450M1010 280V340"/></g><g fill="none" stroke="#2e7bff" stroke-width="1" opacity=".35"><path d="M980 90L1060 150L1120 80L1040 230L980 90M1060 150L1040 230"/></g><g fill="none" stroke="#ffd21f" stroke-width="2.5" stroke-linecap="round" class="fx-pulse"><path d="M520 120H700l60 60h200l60-60h160"/><path d="M600 330H780l50-50h180l60 60h130"/><path d="M540 520H720l70-70h220l50 50h150"/><path d="M700 120V330M960 180V280M780 330V450M1010 280V340"/></g><g fill="#0a1a3a" stroke="#2e7bff" stroke-width="2"><circle class="fx-node" cx="700" cy="120" r="6" style="animation-delay:-0s"/><circle class="fx-node" cx="760" cy="180" r="6" style="animation-delay:-1s"/><circle class="fx-node" cx="960" cy="180" r="6" style="animation-delay:-2s"/><circle class="fx-node" cx="1020" cy="120" r="6" style="animation-delay:-3s"/><circle class="fx-node" cx="780" cy="330" r="6" style="animation-delay:-0s"/><circle class="fx-node" cx="830" cy="280" r="6" style="animation-delay:-1s"/><circle class="fx-node" cx="1010" cy="280" r="6" style="animation-delay:-2s"/><circle class="fx-node" cx="1070" cy="340" r="6" style="animation-delay:-3s"/><circle class="fx-node" cx="720" cy="520" r="6" style="animation-delay:-0s"/><circle class="fx-node" cx="790" cy="450" r="6" style="animation-delay:-1s"/><circle class="fx-node" cx="1010" cy="450" r="6" style="animation-delay:-2s"/><circle class="fx-node" cx="1060" cy="500" r="6" style="animation-delay:-3s"/></g><g fill="#2e7bff" opacity=".7"><circle cx="980" cy="90" r="5"/><circle cx="1060" cy="150" r="5"/><circle cx="1120" cy="80" r="5"/><circle cx="1040" cy="230" r="5"/></g><path d="M1100 560l-16 28h14l-6 22 22-32h-15l7-18z" fill="#ffd21f" opacity=".85"/></svg></div>
  <div class="hx-art"><img id="heroimg" class="heroimg" alt="Fotografia da MILTRON" hidden fetchpriority="high" decoding="async"><svg class="panel" viewBox="0 0 440 400" role="img" aria-label="Ilustração de um quadro elétrico ligado a um circuito de inteligência artificial">
    <rect x="40" y="30" width="360" height="340" rx="22" fill="#10244f" stroke="#2e7bff" stroke-width="2"/>
    <rect x="62" y="54" width="316" height="292" rx="12" fill="#0a1a3a"/>
@@ -256,6 +322,12 @@ section{padding:var(--sec) 0}
   <a class="hx-card" href="#produtos"><span class="hx-go" aria-hidden="true"><i data-lucide="arrow-right"></i></span><span><strong>Conheça o MILTRON Health AI</strong><small>Plataforma para clínicas, em desenvolvimento.</small></span></a>
  </div>
 </section>
+
+<section class="pillars" aria-label="Áreas principais"><div class="wrap">
+ <a class="pillar" href="#servicos"><span class="ico"><i data-lucide="bot"></i></span><div><h3>Inteligência Artificial</h3><p>Produtos e assistentes inteligentes.</p></div></a>
+ <a class="pillar" href="#servicos"><span class="ico"><i data-lucide="factory"></i></span><div><h3>Automação Industrial</h3><p>Controlo e automação de processos.</p></div></a>
+ <a class="pillar" href="#servicos"><span class="ico"><i data-lucide="zap"></i></span><div><h3>Engenharia Elétrica</h3><p>Projeto e acompanhamento de instalações.</p></div></a>
+</div></section>
 
 <section id="servicos">
  <div class="wrap">
@@ -313,6 +385,8 @@ section{padding:var(--sec) 0}
   <div class="grid" id="why"></div>
  </div>
 </section>
+
+<section class="band"><div class="wrap"><div><h2>Tem um projeto ou uma ideia?</h2><p>Fale com a MILTRON e descubra como a tecnologia pode ajudar.</p></div><a class="btn btn-y wa-link" href="#contactos"><i data-lucide="message-circle"></i>Fale Connosco</a></div></section>
 
 <section id="contactos">
  <div class="wrap contact">
@@ -452,8 +526,8 @@ async function sbRead(c){
   return data.map(r=>({id:r.id,v:{title:r.title,desc:r.description,cat:r.category,src:r.src,thumb:r.thumb,pub:true,order:r.position}}))}
  if(c==="items"){const [a,b]=await Promise.all([sb.from("site_items").select("*").eq("published",true).order("position"),sb.from("courses").select("*").eq("published",true).order("position")]);
   if(a.error||b.error)throw a.error||b.error;
-  return[...a.data.map(r=>({id:"site_items:"+r.id,v:{type:r.type,name:r.name,desc:r.description,tags:r.tags||[],status:r.status}})),
-   ...b.data.map(r=>({id:"courses:"+r.id,v:{type:"course",name:r.title,desc:r.description,tags:[],status:r.status,cat:r.category,level:r.level,duration:r.duration,syllabus:r.syllabus,enrol:r.enrol}}))]}
+  return[...a.data.map(r=>({id:"site_items:"+r.id,v:{type:r.type,name:r.name,desc:r.description,tags:r.tags||[],status:r.status,image:r.image,link:r.link_url}})),
+   ...b.data.map(r=>({id:"courses:"+r.id,v:{type:"course",name:r.title,desc:r.description,tags:[],status:r.status,cat:r.category,level:r.level,duration:r.duration,syllabus:r.syllabus,enrol:r.enrol,image:r.image}}))]}
  return[]}
 /* O site público só lê dados. A gestão é feita em admin.html, com email e palavra-passe. */
 window.claude={use:async n=>{
@@ -495,10 +569,10 @@ $("#why").innerHTML=WHY.map(w=>`<div class="card"><h3>${w[0]}</h3><p>${w[1]}</p>
 $("#yr").textContent=new Date().getFullYear();
 
 /* contactos */
-let wa="",CONTACT=null;const waUrl=m=>`https://wa.me/${wa}${m?"?text="+encodeURIComponent(m):""}`;
+let wa="",CONTACT=null,CEMAIL="";const waUrl=m=>`https://wa.me/${wa}${m?"?text="+encodeURIComponent(m):""}`;
 function applyContact(){
  const C={...CONFIG,...(CONTACT||{})},S={...CONFIG.social,...((CONTACT||{}).social||{})};
- wa=String(C.whatsapp||"").replace(/\D/g,"");
+ wa=String(C.whatsapp||"").replace(/\D/g,"");CEMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(C.email||"").trim())?String(C.email).trim():"";
  document.querySelectorAll(".wa-link").forEach(a=>{if(wa){a.href=waUrl("Olá MILTRON, gostaria de falar convosco.");a.target="_blank";a.rel="noopener"}else{a.href="#contactos";a.removeAttribute("target")}});
  const row=(ic,l,v,hr)=>`<li><div class="ico"><i data-lucide="${ic}"></i></div><div><small>${l}</small>${v?`<a href="${hr}">${esc(v)}</a>`:`<span style="color:var(--grey)">A configurar</span>`}</div></li>`;
  const ok=["facebook","instagram","linkedin","youtube"].filter(k=>safe(S[k]).startsWith("https://"));
@@ -516,7 +590,9 @@ f.addEventListener("submit",e=>{e.preventDefault();
  ["n","c","m"].forEach(k=>{document.querySelector(`[data-e=${k}]`).textContent=er[k]||"";$("#"+k).setAttribute("aria-invalid",!!er[k])});
  if(Object.keys(er).length)return;
  const ok=$("#ok"),msg=`Olá MILTRON, sou ${v.n} (${v.c}). ${v.m}`;
- ok.innerHTML=wa?`<strong>Mensagem preparada.</strong> Toque abaixo para a enviar pelo WhatsApp.<br><a class="btn btn-d" style="margin-top:.7rem" target="_blank" rel="noopener" href="${waUrl(msg)}">Enviar pelo WhatsApp</a>`:`<strong>Mensagem validada.</strong> O envio ainda não está ligado: configure o WhatsApp ou um serviço de email em CONFIG.`;
+ const mail=CEMAIL?`mailto:${CEMAIL}?subject=${encodeURIComponent("Contacto pelo site MILTRON")}&body=${encodeURIComponent(msg)}`:"";
+ const btn=(u,t,c)=>`<a class="btn ${c}" style="margin:.7rem .6rem 0 0" ${u.startsWith("http")?'target="_blank" rel="noopener"':""} href="${esc(u)}">${t}</a>`;
+ ok.innerHTML=(wa||mail)?`<strong>Mensagem preparada.</strong> Escolha como a enviar:<br>${wa?btn(waUrl(msg),"Enviar pelo WhatsApp","btn-d"):""}${mail?btn(mail,"Enviar por email","btn-y"):""}`:`<strong>Mensagem validada.</strong> O envio ainda não está ligado: configure o WhatsApp ou o email na administração.`;
  ok.classList.add("show");ok.focus&&ok.setAttribute("tabindex","-1");ok.focus();
 });
 
@@ -528,8 +604,8 @@ function renderItems(){
  const cs=items.filter(i=>i.type==="course"),ps=items.filter(i=>i.type==="project");
  renderExtra();
  renderCourses(cs);
- const extra=ps.map(p=>`<article class="card"><div class="thumb"><i data-lucide="folder-kanban"></i></div><span class="tag" style="background:var(--soft);color:var(--navy)">${esc(p.status||"Projeto")}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="chips">${(p.tags||[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div></article>`).join("");
- const base=PROJECTS.map(p=>`<article class="card"><div class="thumb"><i data-lucide="folder-kanban"></i></div><span class="tag" style="background:var(--soft);color:var(--navy)">${p.s}</span><h3>${p.n}</h3><p>${p.d}</p><div class="chips">${p.t.map(t=>`<span>${t}</span>`).join("")}</div><a href="#contactos" style="color:var(--blue);font-weight:700">Conhecer projeto</a></article>`).join("");
+ const extra=ps.map(p=>{const u=safe(p.image),l=safe(p.link);return `<article class="card"><div class="thumb">${u?`<img src="${esc(u)}" alt="${esc(p.name)}" loading="lazy">`:'<i data-lucide="folder-kanban"></i>'}</div><span class="tag" style="background:var(--soft);color:var(--navy)">${esc(p.status||"Projeto")}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="chips">${(p.tags||[]).map(t=>`<span>${esc(t)}</span>`).join("")}</div>${l?`<a href="${esc(l)}" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700">Conhecer projeto</a>`:""}</article>`}).join("");
+ const base=ps.length?"":PROJECTS.map(p=>`<article class="card"><div class="thumb"><i data-lucide="folder-kanban"></i></div><span class="tag" style="background:var(--soft);color:var(--navy)">${p.s}</span><h3>${p.n}</h3><p>${p.d}</p><div class="chips">${p.t.map(t=>`<span>${t}</span>`).join("")}</div><a href="#contactos" style="color:var(--blue);font-weight:700">Conhecer projeto</a></article>`).join("");
  $("#projects").innerHTML=base+extra+`<div class="empty"><strong style="color:var(--navy)">Mais projetos em breve</strong><span>Novos projetos aparecem aqui assim que forem publicados.</span></div>`;
  const al=$("#alist");al.textContent="";
  if(!items.length){al.innerHTML='<span class="note">Ainda não há itens.</span>';return}
@@ -567,7 +643,7 @@ function renderVideos(){
  ["Todos",...VCATS].forEach(c=>{const b=el("button","",c);b.type="button";b.setAttribute("aria-pressed",c===vcat);b.onclick=()=>{vcat=c;renderVideos()};tabs.append(b)});
  const g=$("#vgrid");g.textContent="";
  const list=vids.filter(v=>v.pub!==false&&(vcat==="Todos"||v.cat===vcat)).sort((a,b)=>(a.order||0)-(b.order||0));
- if(!list.length){const e=el("div","empty");e.style.cssText="border-color:rgba(255,255,255,.25);color:#b9c6e4";e.append(el("strong","","Vídeos em preparação"));e.append(el("span","","As demonstrações da MILTRON serão publicadas aqui."));g.append(e);return}
+ if(!list.length){const e=el("div","empty");e.style.cssText="border-color:rgba(255,255,255,.25);color:#c4cfe8";e.append(el("strong","","Vídeos em preparação"));e.append(el("span","","As demonstrações da MILTRON serão publicadas aqui."));g.append(e);return}
  list.forEach(v=>{
   const c=el("article","vcard"),box=el("div","vbox"),th=safe(v.thumb);
   if(th){const im=el("img");im.src=th;im.alt="";im.loading="lazy";box.append(im)}
@@ -616,8 +692,23 @@ const SPECS=[["plug-zap","Instalações elétricas"],["toggle-right","Comandos e
 $("#specs").innerHTML=SPECS.map(s=>`<div class="card spec"><div class="ico"><i data-lucide="${s[0]}"></i></div><h3>${s[1]}</h3></div>`).join("");
 function renderExtra(){
  document.querySelectorAll("[data-x]").forEach(e=>e.remove());
- items.filter(i=>i.type==="service").forEach(s=>{const d=el("details","card");d.dataset.x=1;const sm=el("summary");const ic=el("div","ico");ic.innerHTML='<i data-lucide="wrench"></i>';sm.append(ic,el("h3","",s.name),el("p","",s.desc));d.append(sm);$("#services").append(d)});
- items.filter(i=>i.type==="product").forEach(s=>{const a=el("article","prod");a.dataset.x=1;a.style.marginTop="1.5rem";const dv=el("div");dv.append(el("span","tag",s.status||"Produto"),el("h3","",s.name),el("p","",s.desc));const u=el("ul");(s.tags||[]).forEach(t=>u.append(el("li","",t)));dv.append(u);const b=el("a","btn btn-y","Conhecer Produto");b.href="#contactos";dv.append(b);a.append(dv);$("#products").append(a)});
+ const sv=items.filter(i=>i.type==="service"),pr=items.filter(i=>i.type==="product");
+ if(sv.length)$("#services").textContent="";
+ if(pr.length)$("#products").textContent="";
+ const IC=[[/sistema/i,"cpu"],[/\bIA\b/,"bot"],[/automa/i,"factory"],[/el[eé]tric/i,"zap"],[/monitor|manuten/i,"activity"],[/consult/i,"lightbulb"]];
+ sv.forEach(s=>{const d=el("details","card");d.dataset.x=1;const sm=el("summary"),u=safe(s.image);
+  if(u){const im=el("img","simg");im.src=u;im.alt=s.name;im.loading="lazy";sm.append(im)}
+  const ic=el("div","ico"),n=(IC.find(r=>r[0].test(s.name))||[0,"wrench"])[1];ic.innerHTML='<i data-lucide="'+n+'"></i>';
+  sm.append(ic,el("h3","",s.name),el("p","",s.desc),el("span","tog"));d.append(sm);
+  const more=el("div","more");if((s.tags||[]).length){more.append(el("strong","","Inclui:"));const ul=el("ul");s.tags.forEach(t=>ul.append(el("li","",t)));more.append(ul)}
+  const lk=safe(s.link),a=el("a","",lk?"Saber mais":"Pedir informações");a.href=lk||"#contactos";if(lk){a.target="_blank";a.rel="noopener"}
+  a.style.cssText="display:inline-block;margin-top:1rem;color:var(--blue);font-weight:700";more.append(a);d.append(more);$("#services").append(d)});
+ pr.forEach(s=>{const a=el("article","prod");a.dataset.x=1;a.style.marginTop="1.5rem";const dv=el("div");
+  dv.append(el("span","tag",s.status||"Produto"),el("h3","",s.name),el("p","",s.desc));
+  const u=el("ul");(s.tags||[]).forEach(t=>u.append(el("li","",t)));dv.append(u);
+  const lk=safe(s.link),b=el("a","btn btn-y","Conhecer Produto");b.href=lk||"#contactos";if(lk){b.target="_blank";b.rel="noopener"}dv.append(b);a.append(dv);
+  const iu=safe(s.image);if(iu){const im=el("img","simg");im.src=iu;im.alt=s.name;im.loading="lazy";im.style.marginBottom="0";a.append(im)}else a.style.gridTemplateColumns="1fr";
+  $("#products").append(a)});
 }
 const FB={bot:'<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 14v1M16 14v1M2 14h2M20 14h2"/>',factory:'<path d="M2 20V9l6 4V9l6 4V5h4v15z"/><path d="M6 17h2M11 17h2M16 17h2"/>',zap:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',lightbulb:'<path d="M9 18h6M10 22h4M12 2a6 6 0 00-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0012 2z"/>'};
 function fbIcons(){document.querySelectorAll("i[data-lucide]").forEach(i=>{const p=FB[i.dataset.lucide];if(!p)return;const s=document.createElementNS("http://www.w3.org/2000/svg","svg");["viewBox:0 0 24 24","fill:none","stroke:currentColor","stroke-width:2","stroke-linecap:round","stroke-linejoin:round"].forEach(a=>{const k=a.indexOf(":");s.setAttribute(a.slice(0,k),a.slice(k+1))});s.innerHTML=p;i.replaceWith(s)})}
@@ -666,7 +757,7 @@ function renderCourses(cs){
  [...new Set(["Todos",...cs.map(c=>c.cat).filter(Boolean)])].forEach(c=>{const b=E("button","",c);b.type="button";b.setAttribute("aria-pressed",c===cF.cat);b.onclick=()=>{cF.cat=c;renderCourses(cs)};f.append(b)});
  const s=E("select");s.setAttribute("aria-label","Nível");["Todos","Iniciante","Intermédio","Avançado"].forEach(l=>{const o=E("option","",l==="Todos"?"Todos os níveis":l);o.value=l;s.append(o)});s.value=cF.lvl;s.onchange=()=>{cF.lvl=s.value;renderCourses(cs)};f.append(s);
  cs.filter(c=>(cF.cat==="Todos"||c.cat===cF.cat)&&(cF.lvl==="Todos"||c.level===cF.lvl)).forEach(c=>{
-  const a=E("article","card course"),th=E("div","thumb");th.innerHTML='<i data-lucide="graduation-cap"></i>';
+  const a=E("article","card course"),th=E("div","thumb");const iu=safe(c.image);th.innerHTML=iu?"":'<i data-lucide="graduation-cap"></i>';if(iu){const im=E("img");im.src=iu;im.alt=c.name;im.loading="lazy";th.append(im)}
   a.append(th,E("span","tag",c.level||c.status||"Curso"),E("h3","",c.name),E("p","",c.desc));
   const m=E("div","chips");[c.cat,c.duration,c.status].filter(Boolean).forEach(t=>m.append(E("span","",t)));if(m.children.length)a.append(m);
   if(c.syllabus){const d=E("details");d.append(E("summary","","Conteúdo programático"));const u=E("ul");c.syllabus.split("\n").filter(x=>x.trim()).forEach(x=>u.append(E("li","",x.trim())));d.append(u);a.append(d)}
@@ -710,6 +801,7 @@ async function openLessons(c){
  data.forEach(l=>{const d=el("details","card");d.append(el("summary","",l.title));if(l.content)d.append(el("p","",l.content));
   if(l.video_path){const b=el("button","btn btn-y","Ver vídeo");b.type="button";b.onclick=async()=>{const {data:u,error:er}=await sb.storage.from("aulas").createSignedUrl(l.video_path,3600);
    if(er){sMsg("Não foi possível abrir o vídeo.");return}const v=el("video");v.controls=true;v.playsInline=true;v.preload="auto";v.src=u.signedUrl;v.style.cssText="width:100%;border-radius:14px;margin-top:.8rem;background:#000";b.replaceWith(v);v.play().catch(()=>{})};d.append(b)}
+  {const lk=safe(l.link_url);if(lk){const a=el("a","btn btn-d","Abrir aula na plataforma");a.href=lk;a.target="_blank";a.rel="noopener";a.style.cssText="margin:.6rem .6rem 0 0";d.append(a)}}
   s.append(d)});s.scrollIntoView({behavior:"smooth"})}
 if(!SB_READY){$("#alunos").hidden=true}else{
  $("#sup").onclick=async()=>{const c=sCreds();if(!okMail(c.email)||c.password.length<8)return sMsg("Indique um email válido e uma palavra-passe com pelo menos 8 caracteres.");
