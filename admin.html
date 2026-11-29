@@ -130,22 +130,22 @@ function draw(s){const body=$("#body");body.textContent="";const w=E("div","two"
   b("Editar",async()=>{editId=r.id;draw(s)});
   b(r.published?"Retirar":"Publicar",async()=>{await upd(s,r.id,{published:!r.published})});
   b("↑",async()=>{await swap(s,n,n-1)});b("↓",async()=>{await swap(s,n,n+1)});
-  b("Eliminar",async()=>{if(confirm("Eliminar este item?")){const {error}=await sb.from(s.t).delete().eq("id",r.id);if(error)throw 0;say("Eliminado.");await manager(s)}},"r");
+  b("Eliminar",async()=>{if(confirm("Eliminar este item?")){const {error}=await sb.from(s.t).delete().eq("id",r.id);if(error){say("Não foi possível eliminar: "+error.message);return}say("Eliminado.");await manager(s)}},"r");
   d.append(t,a);l.append(d)});
  w.append(f,l);body.append(w);icons()}
-async function upd(s,id,o){const {error}=await sb.from(s.t).update(o).eq("id",id);if(error)throw 0;await manager(s)}
+async function upd(s,id,o){const {error}=await sb.from(s.t).update(o).eq("id",id);if(error){say("Não foi possível alterar: "+error.message);return}await manager(s)}
 async function swap(s,a,b){if(b<0||b>=rows.length)return;const r=rows.map((x,i)=>x.id);[r[a],r[b]]=[r[b],r[a]];
  for(let i=0;i<r.length;i++){const {error}=await sb.from(s.t).update({position:i}).eq("id",r[i]);if(error)throw 0}await manager(s)}
 async function save(s){const o={...(s.flt||{})};
  for(const[k,,t,x]of s.f){const i=$("#f_"+k);
   if(t==="check")o[k]=i.checked;else if(t==="tags")o[k]=i.value.split(",").map(v=>v.trim()).filter(Boolean);
   else if(t==="file"){if(i.files[0]){say("A carregar ficheiro…");const fl=i.files[0],p=crypto.randomUUID()+"-"+fl.name.replace(/[^\w.-]/g,"_");
-   const {error}=await sb.storage.from(x.b).upload(p,fl);if(error){say("Não foi possível carregar o ficheiro. Verifique o tamanho (máx. 50 MB no plano gratuito).");return}
+   const {error}=await sb.storage.from(x.b).upload(p,fl);if(error){say("Não foi possível carregar o ficheiro: "+error.message+" (máx. 50 MB no plano gratuito).");return}
    o[k]=x.priv?p:sb.storage.from(x.b).getPublicUrl(p).data.publicUrl}}
   else{o[k]=i.value.trim();if(t==="url"&&o[k]&&!o[k].startsWith("https://")){say("As ligações devem começar por https://");return}}}
  if(!o[s.ti]||o[s.ti].length<2){say("Preencha o título ou nome.");return}
  let r;if(editId)r=await sb.from(s.t).update(o).eq("id",editId);else r=await sb.from(s.t).insert({...o,position:rows.length});
- if(r.error){say("Não foi possível guardar. Verifique os campos e a sua permissão.");return}
+ if(r.error){say("Não foi possível guardar: "+(r.error.message||"erro desconhecido"));return}
  editId=null;say("Guardado.");await manager(s)}
 /* definições (contactos e configurações) */
 async function settings(s){const {data}=await sb.from("site_settings").select("value").eq("key",s.key).maybeSingle(),v=data?data.value:{};
@@ -153,7 +153,7 @@ async function settings(s){const {data}=await sb.from("site_settings").select("v
  s.f.forEach(([k,l])=>{const d=E("div"),lb=E("label","",l),i=E("input");i.id="s_"+k;i.value=v[k]||"";lb.htmlFor=i.id;d.append(lb,i);f.append(d)});
  const b=E("button","btn","Guardar");b.type="submit";f.append(b);body.append(f);
  f.onsubmit=async e=>{e.preventDefault();const n={};for(const[k]of s.f){const x=$("#s_"+k).value.trim();if(["facebook","instagram","linkedin","youtube"].includes(k)&&x&&!x.startsWith("https://")){say("As redes sociais devem começar por https://");return}n[k]=k==="whatsapp"?x.replace(/\D/g,""):x}
-  const {error}=await sb.from("site_settings").upsert({key:s.key,value:n,updated_at:new Date().toISOString()});say(error?"Não foi possível guardar. Verifique a sua permissão.":"Guardado.")}}
+  const {error}=await sb.from("site_settings").upsert({key:s.key,value:n,updated_at:new Date().toISOString()});say(error?"Não foi possível guardar: "+error.message:"Guardado.")}}
 /* imagem principal */
 async function hero(){const {data}=await sb.from("site_settings").select("value").eq("key","hero").maybeSingle(),v=data?data.value:{};let blob=null;
  const body=$("#body");body.textContent="";const w=E("div","two"),f=E("form","box"),p=E("div","box");f.noValidate=true;
@@ -166,9 +166,9 @@ async function hero(){const {data}=await sb.from("site_settings").select("value"
  $("#hf").onchange=e=>{blob=e.target.files[0];if(blob){im.src=URL.createObjectURL(blob);up()}};
  f.onsubmit=async e=>{e.preventDefault();let url=v.url||"";
   if(blob){say("A carregar…");const b=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);c.toBlob(x=>x?res(x):rej(),"image/jpeg",.82)};i.onerror=rej;i.src=URL.createObjectURL(blob)});
-   const path="hero-"+Date.now()+".jpg",{error}=await sb.storage.from("media").upload(path,b,{contentType:"image/jpeg"});if(error){say("Não foi possível carregar a imagem.");return}url=sb.storage.from("media").getPublicUrl(path).data.publicUrl}
+   const path="hero-"+Date.now()+".jpg",{error}=await sb.storage.from("media").upload(path,b,{contentType:"image/jpeg"});if(error){say("Não foi possível carregar a imagem: "+error.message);return}url=sb.storage.from("media").getPublicUrl(path).data.publicUrl}
   if(!url){say("Escolha primeiro uma fotografia.");return}
-  const {error}=await sb.from("site_settings").upsert({key:"hero",value:{url,x:+$("#hx").value,y:+$("#hy").value,fit:$("#ft").value},updated_at:new Date().toISOString()});say(error?"Não foi possível guardar.":"Imagem guardada.");if(!error)v.url=url};
+  const {error}=await sb.from("site_settings").upsert({key:"hero",value:{url,x:+$("#hx").value,y:+$("#hy").value,fit:$("#ft").value},updated_at:new Date().toISOString()});say(error?"Não foi possível guardar: "+error.message:"Imagem guardada.");if(!error)v.url=url};
  rm.onclick=async()=>{if(!confirm("Remover a fotografia?"))return;const {error}=await sb.from("site_settings").delete().eq("key","hero");say(error?"Não foi possível remover.":"Fotografia removida.");if(!error){v.url="";im.removeAttribute("src");up()}}}
 /* arranque */
 if(!ready){$("#setup").hidden=false;$("#lf").querySelector("button").disabled=true}else check();
