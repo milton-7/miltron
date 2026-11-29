@@ -797,7 +797,7 @@ async function openLessons(c){
  const {data,error}=await sb.from("lessons").select("*").eq("course_id",String(c.id).slice(8)).eq("published",true).order("position");
  const s=$("#slessons");s.hidden=false;s.textContent="";s.append(el("h3","",c.name));
  if(error){s.append(el("p","","Não foi possível carregar as aulas."));return}
- if(!data.length)s.append(el("p","","Este curso ainda não tem aulas publicadas."));
+ if(!data.length)s.append(el("p","","Não há aulas disponíveis para a sua conta neste curso. Se já se inscreveu, fale connosco. Se ainda não, peça a inscrição no botão Inscrever-me."));
  data.forEach(l=>{const d=el("details","card");d.append(el("summary","",l.title));if(l.content)d.append(el("p","",l.content));
   if(l.video_path){const b=el("button","btn btn-y","Ver vídeo");b.type="button";b.onclick=async()=>{const {data:u,error:er}=await sb.storage.from("aulas").createSignedUrl(l.video_path,3600);
    if(er){sMsg("Não foi possível abrir o vídeo.");return}const v=el("video");v.controls=true;v.playsInline=true;v.preload="auto";v.src=u.signedUrl;v.style.cssText="width:100%;border-radius:14px;margin-top:.8rem;background:#000";b.replaceWith(v);v.play().catch(()=>{})};d.append(b)}
