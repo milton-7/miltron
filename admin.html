@@ -74,13 +74,15 @@ const SEC={
  services:["Gestão de serviços","wrench",{t:"site_items",flt:{type:"service"},ti:"name",f:[["name","Nome","text"],["description","Descrição","area"],["tags","Etiquetas (separadas por vírgula)","tags"],["status","Estado","text"],["image","Imagem","file",{b:"media",acc:"image/*"}],["link_url","Ligação para saber mais (https://…)","url"],PUB]}],
  products:["Gestão de produtos","package",{t:"site_items",flt:{type:"product"},ti:"name",f:[["name","Nome","text"],["description","Descrição","area"],["tags","Funcionalidades (separadas por vírgula)","tags"],["status","Estado","text"],["image","Imagem","file",{b:"media",acc:"image/*"}],["link_url","Ligação para saber mais (https://…)","url"],PUB]}],
  projects:["Gestão de projetos","folder-kanban",{t:"site_items",flt:{type:"project"},ti:"name",f:[["name","Nome","text"],["description","Descrição","area"],["tags","Tecnologias (separadas por vírgula)","tags"],["status","Estado","text"],["image","Imagem","file",{b:"media",acc:"image/*"}],["link_url","Ligação para saber mais (https://…)","url"],PUB]}],
- courses:["Gestão de cursos","graduation-cap",{t:"courses",ti:"title",f:[["title","Título","text"],["description","Descrição","area"],["category","Categoria","text"],["level","Nível","sel",LV],["duration","Duração (se disponível)","text"],["syllabus","Conteúdo programático (uma linha por tópico)","area"],["enrol","Informações de inscrição","text"],["status","Estado (ex.: Em preparação)","text"],["image","Imagem","file",{b:"media",acc:"image/*"}],["open_access","Aulas abertas a qualquer conta com sessão iniciada (cursos gratuitos)","check",{def:false}],PUB]}],
+ courses:["Gestão de cursos","graduation-cap",{t:"courses",ti:"title",f:[["title","Título","text"],["description","Descrição","area"],["category","Categoria","text"],["level","Nível","sel",LV],["duration","Carga horária (ex.: 20 horas)","text"],["syllabus","Conteúdo programático (uma linha por tópico)","area"],["enrol","Informações de inscrição","text"],["price","Preço (ex.: 25 000 Kz)","text"],["status","Estado (ex.: Em preparação)","text"],["image","Imagem","file",{b:"media",acc:"image/*"}],["open_access","Aulas abertas a qualquer conta com sessão iniciada (cursos gratuitos)","check",{def:false}],PUB]}],
  students:["Gestão de alunos","users"],
- lessons:["Gestão de aulas","book-open",{t:"lessons",ti:"title",f:[["course_id","Curso","fk"],["title","Título","text"],["content","Texto da aula","area"],["video_path","Vídeo MP4 (privado, só alunos com conta)","file",{b:"aulas",priv:1,acc:"video/mp4"}],,["link_url","Ligação externa para alunos (YouTube ou outra plataforma, https://…)","url"],PUB]}],
+ requests:["Pedidos de inscrição","clipboard-check"],
+ certs:["Certificados","award"],
+ lessons:["Gestão de aulas","book-open",{t:"lessons",ti:"title",f:[["course_id","Curso","fk"],["title","Título","text"],["content","Texto da aula","area"],["video_path","Vídeo MP4 (privado, só alunos com conta)","file",{b:"aulas",priv:1,acc:"video/mp4"}],,["link_url","Vídeo do YouTube (cole o link do vídeo «Não listado») ou outra ligação externa, https://…","url"],PUB]}],
  videos:["Gestão de vídeos","clapperboard",{t:"videos",ti:"title",f:[["title","Título","text"],["description","Descrição","area"],["category","Categoria","sel",CATS],["src","Ficheiro MP4","file",{b:"media",acc:"video/mp4"}],["thumb","Miniatura","file",{b:"media",acc:"image/*"}],PUB]}],
  hero:["Imagem principal","image"],
  contacts:["Gestão de contactos","contact",{key:"contact",f:[["whatsapp","WhatsApp (só números, com indicativo)"],["email","Email"],["phone","Telefone"],["facebook","Facebook (https://…)"],["instagram","Instagram (https://…)"],["linkedin","LinkedIn (https://…)"],["youtube","YouTube (https://…)"]]}],
- config:["Configurações","sliders-horizontal",{key:"site",f:[["slogan","Slogan do rodapé"],["academyIntro","Introdução da página de cursos"]]}]
+ config:["Configurações","sliders-horizontal",{key:"site",f:[["slogan","Slogan do rodapé"],["academyIntro","Introdução da página de cursos"],["payment","Instruções de pagamento (IBAN, referência, Multicaixa Express…)"]]}]
 };
 let cur="dashboard",rows=[],editId=null,courses=[];
 /* autenticação */
@@ -102,13 +104,49 @@ Object.entries(SEC).forEach(([k,s])=>{const b=E("button");b.type="button";b.appe
 async function go(k){cur=k;editId=null;say("");const s=SEC[k];$("#ttl").textContent=s[0];
  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.k===k));
  const body=$("#body");body.textContent="A carregar…";
- if(k==="dashboard")await dash();else if(k==="hero")await hero();else if(k==="students")await students();else if(s[2].key)await settings(s[2]);else await manager(s[2]);
+ if(k==="dashboard")await dash();else if(k==="hero")await hero();else if(k==="students")await students();else if(k==="requests")await requests();else if(k==="certs")await certificates();else if(s[2].key)await settings(s[2]);else await manager(s[2]);
  icons()}
 /* dashboard */
 async function dash(){const body=$("#body");body.textContent="";const g=E("div","kpis");
  const q=[["Serviços","site_items",{type:"service"}],["Produtos","site_items",{type:"product"}],["Projetos","site_items",{type:"project"}],["Cursos","courses"],["Aulas","lessons"],["Vídeos","videos"],["Contas registadas","profiles"]];
  for(const[l,t,f]of q){let r=sb.from(t).select("*",{count:"exact",head:true});if(f)r=r.match(f);const {count}=await r;const d=E("div","kpi");d.append(E("b","",String(count??0)),E("span","",l));g.append(d)}
  body.append(g)}
+/* certificados: só com a aprovação do administrador */
+async function certificates(){
+ const body=$("#body");body.textContent="";
+ const [rq,ce,ps,cs]=await Promise.all([sb.from("certificate_requests").select("*").order("created_at",{ascending:false}),sb.from("certificates").select("*").order("issued_at",{ascending:false}),sb.from("profiles").select("id,email,full_name"),sb.from("courses").select("id,title")]);
+ const er=rq.error||ce.error||ps.error||cs.error;if(er){say("Não foi possível carregar: "+er.message);return}
+ const w=E("div","two"),a=E("div","box"),b=E("div","box"),who=id=>{const p=ps.data.find(x=>x.id===id)||{};return (p.full_name||"(sem nome)")+" · "+(p.email||"?")},crs=id=>(cs.data.find(x=>x.id===id)||{}).title||"?";
+ const btn=(box,t,cl,fn)=>{const x=E("button","btn s "+cl,t);x.type="button";x.onclick=async()=>{try{await fn()}catch(e){say("Não foi possível concluir: "+(e.message||e))}};box.append(x)};
+ a.append(E("h3","","Pedidos de certificado"));if(!rq.data.length)a.append(E("p","note","Ainda não há pedidos."));
+ const ST={pending:"em análise",approved:"aprovado",rejected:"recusado"};
+ rq.data.forEach(r=>{const row=E("div","row");row.style.display="block";row.append(E("strong","",who(r.user_id)),E("p","note",crs(r.course_id)+" · "+(ST[r.status]||r.status)));
+  if(r.status==="pending"){const ac=E("div","acts");
+   btn(ac,"Aprovar e emitir","",async()=>{const {error}=await sb.rpc("approve_certificate",{p_request:r.id});if(error)throw error;say("Certificado emitido.");await certificates()});
+   btn(ac,"Recusar","r",async()=>{if(!confirm("Recusar este pedido?"))return;const {error}=await sb.from("certificate_requests").update({status:"rejected"}).eq("id",r.id);if(error)throw error;say("Pedido recusado.");await certificates()});row.append(ac)}
+  a.append(row)});
+ b.append(E("h3","","Certificados emitidos ("+ce.data.length+")"));if(!ce.data.length)b.append(E("p","note","Ainda não foram emitidos."));
+ ce.data.forEach(c=>{const row=E("div","row");row.style.display="block";row.append(E("strong","",c.student_name),E("p","note",c.course_title+" · código "+c.code));
+  const ac=E("div","acts"),l=E("a","btn s o","Abrir");l.href="certificado.html?codigo="+encodeURIComponent(c.code);l.target="_blank";l.rel="noopener";ac.append(l);
+  btn(ac,"Revogar","r",async()=>{if(!confirm("Revogar este certificado? A verificação deixará de o encontrar."))return;const d=await sb.from("certificates").delete().eq("code",c.code);if(d.error)throw d.error;await sb.from("certificate_requests").update({status:"rejected"}).eq("user_id",c.user_id).eq("course_id",c.course_id);say("Certificado revogado.");await certificates()});row.append(ac);b.append(row)});
+ w.append(a,b);body.append(w)}
+/* pedidos de inscrição e comprovativos */
+async function requests(){
+ const body=$("#body");body.textContent="";
+ const [rq,ps,cs]=await Promise.all([sb.from("enrollment_requests").select("*").order("created_at",{ascending:false}),sb.from("profiles").select("id,email,full_name"),sb.from("courses").select("id,title")]);
+ const er=rq.error||ps.error||cs.error;if(er){say("Não foi possível carregar: "+er.message);return}
+ const box=E("div","box");box.append(E("h3","","Pedidos ("+rq.data.length+")"));
+ if(!rq.data.length)box.append(E("p","note","Ainda não há pedidos."));
+ const ST={pending:"em análise",approved:"aprovado",rejected:"recusado"};
+ rq.data.forEach(r=>{const p=ps.data.find(x=>x.id===r.user_id)||{},c=cs.data.find(x=>x.id===r.course_id)||{},row=E("div","row");
+  row.style.display="block";row.append(E("strong","",(p.full_name||"(sem nome)")+" · "+(p.email||"?")),E("p","note",(c.title||"?")+" · "+(ST[r.status]||r.status)+(r.note?" · "+r.note:"")));
+  const ac=E("div","acts"),b=(t,cl,fn)=>{const x=E("button","btn s "+cl,t);x.type="button";x.onclick=async()=>{try{await fn()}catch(e){say("Não foi possível concluir: "+(e.message||e))}};ac.append(x)};
+  if(r.proof_path)b("Ver comprovativo","o",async()=>{const {data,error}=await sb.storage.from("proofs").createSignedUrl(r.proof_path,600);if(error)throw error;window.open(data.signedUrl,"_blank","noopener")});
+  if(r.status==="pending"){
+   b("Aprovar e dar acesso","",async()=>{const e1=await sb.from("enrollments").insert({user_id:r.user_id,course_id:r.course_id});if(e1.error&&e1.error.code!=="23505")throw e1.error;const e2=await sb.from("enrollment_requests").update({status:"approved"}).eq("id",r.id);if(e2.error)throw e2.error;say("Acesso concedido.");await requests()});
+   b("Recusar","r",async()=>{if(!confirm("Recusar este pedido?"))return;const e=await sb.from("enrollment_requests").update({status:"rejected"}).eq("id",r.id);if(e.error)throw e.error;say("Pedido recusado.");await requests()})}
+  row.append(ac);box.append(row)});
+ body.append(box)}
 /* gestão de alunos (acesso por curso) */
 async function students(){
  const body=$("#body");body.textContent="";
@@ -157,11 +195,12 @@ function draw(s){const body=$("#body");body.textContent="";const w=E("div","two"
 async function upd(s,id,o){const {error}=await sb.from(s.t).update(o).eq("id",id);if(error){say("Não foi possível alterar: "+error.message);return}await manager(s)}
 async function swap(s,a,b){if(b<0||b>=rows.length)return;const r=rows.map((x,i)=>x.id);[r[a],r[b]]=[r[b],r[a]];
  for(let i=0;i<r.length;i++){const {error}=await sb.from(s.t).update({position:i}).eq("id",r[i]);if(error)throw 0}await manager(s)}
-async function save(s){const o={...(s.flt||{})};
+async function save(s){window.onbeforeunload=e=>{e.preventDefault();e.returnValue=""};try{await saveInner(s)}finally{window.onbeforeunload=null}}
+async function saveInner(s){const o={...(s.flt||{})};
  for(const[k,,t,x]of s.f){const i=$("#f_"+k);
   if(t==="check")o[k]=i.checked;else if(t==="tags")o[k]=i.value.split(",").map(v=>v.trim()).filter(Boolean);
-  else if(t==="file"){if(i.files[0]){say("A carregar ficheiro…");const fl=i.files[0],p=crypto.randomUUID()+"-"+fl.name.replace(/[^\w.-]/g,"_");
-   const {error}=await sb.storage.from(x.b).upload(p,fl);if(error){say("Não foi possível carregar o ficheiro: "+error.message+" (máx. 50 MB no plano gratuito).");return}
+  else if(t==="file"){if(i.files[0]){say("A carregar o ficheiro… Não feche nem atualize a página. Pode demorar alguns minutos.");const fl=i.files[0],p=crypto.randomUUID()+"-"+fl.name.replace(/[^\w.-]/g,"_");
+   const {error}=await Promise.race([sb.storage.from(x.b).upload(p,fl),new Promise(r=>setTimeout(()=>r({error:{message:"tempo esgotado (2 min) a enviar o ficheiro"}}),120000))]);if(error){say("Não foi possível carregar o ficheiro: "+error.message+" (máx. 50 MB no plano gratuito).");return}
    o[k]=x.priv?p:sb.storage.from(x.b).getPublicUrl(p).data.publicUrl}}
   else{o[k]=i.value.trim();if(t==="url"&&o[k]&&!o[k].startsWith("https://")){say("As ligações devem começar por https://");return}}}
  if(!o[s.ti]||o[s.ti].length<2){say("Preencha o título ou nome.");return}
