@@ -78,7 +78,7 @@ const SEC={
  students:["Gestão de alunos","users"],
  requests:["Pedidos de inscrição","clipboard-check"],
  certs:["Certificados","award"],
- lessons:["Gestão de aulas","book-open",{t:"lessons",ti:"title",f:[["course_id","Curso","fk"],["title","Título","text"],["content","Texto da aula","area"],["video_path","Vídeo MP4 (privado, só alunos com conta)","file",{b:"aulas",priv:1,acc:"video/mp4"}],,["link_url","Vídeo do YouTube (cole o link do vídeo «Não listado») ou outra ligação externa, https://…","url"],PUB]}],
+ lessons:["Gestão de aulas","book-open",{t:"lessons",ti:"title",f:[["course_id","Curso","fk"],["title","Título","text"],["content","Texto da aula","area"],["video_path","Vídeo MP4 (privado, só alunos com conta)","file",{b:"aulas",priv:1,acc:"video/mp4"}],["link_url","Vídeo do YouTube (cole o link do vídeo «Não listado») ou outra ligação externa, https://…","url"],PUB]}],
  videos:["Gestão de vídeos","clapperboard",{t:"videos",ti:"title",f:[["title","Título","text"],["description","Descrição","area"],["category","Categoria","sel",CATS],["src","Ficheiro MP4","file",{b:"media",acc:"video/mp4"}],["thumb","Miniatura","file",{b:"media",acc:"image/*"}],PUB]}],
  hero:["Imagem principal","image"],
  contacts:["Gestão de contactos","contact",{key:"contact",f:[["whatsapp","WhatsApp (só números, com indicativo)"],["email","Email"],["phone","Telefone"],["facebook","Facebook (https://…)"],["instagram","Instagram (https://…)"],["linkedin","LinkedIn (https://…)"],["youtube","YouTube (https://…)"]]}],
@@ -197,7 +197,7 @@ async function swap(s,a,b){if(b<0||b>=rows.length)return;const r=rows.map((x,i)=
  for(let i=0;i<r.length;i++){const {error}=await sb.from(s.t).update({position:i}).eq("id",r[i]);if(error)throw 0}await manager(s)}
 async function save(s){window.onbeforeunload=e=>{e.preventDefault();e.returnValue=""};try{await saveInner(s)}finally{window.onbeforeunload=null}}
 async function saveInner(s){const o={...(s.flt||{})};
- for(const[k,,t,x]of s.f){const i=$("#f_"+k);
+ for(const[k,,t,x]of s.f.filter(Boolean)){const i=$("#f_"+k);
   if(t==="check")o[k]=i.checked;else if(t==="tags")o[k]=i.value.split(",").map(v=>v.trim()).filter(Boolean);
   else if(t==="file"){if(i.files[0]){say("A carregar o ficheiro… Não feche nem atualize a página. Pode demorar alguns minutos.");const fl=i.files[0],p=crypto.randomUUID()+"-"+fl.name.replace(/[^\w.-]/g,"_");
    const {error}=await Promise.race([sb.storage.from(x.b).upload(p,fl),new Promise(r=>setTimeout(()=>r({error:{message:"tempo esgotado (2 min) a enviar o ficheiro"}}),120000))]);if(error){say("Não foi possível carregar o ficheiro: "+error.message+" (máx. 50 MB no plano gratuito).");return}
