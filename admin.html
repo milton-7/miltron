@@ -81,6 +81,8 @@ const SEC={
  lessons:["Gestão de aulas","book-open",{t:"lessons",ti:"title",f:[["course_id","Curso","fk"],["title","Título","text"],["content","Texto da aula","area"],["video_path","Vídeo MP4 (privado, só alunos com conta)","file",{b:"aulas",priv:1,acc:"video/mp4"}],["link_url","Vídeo do YouTube (cole o link do vídeo «Não listado») ou outra ligação externa, https://…","url"],PUB]}],
  videos:["Gestão de vídeos","clapperboard",{t:"videos",ti:"title",f:[["title","Título","text"],["description","Descrição","area"],["category","Categoria","sel",CATS],["src","Ficheiro MP4","file",{b:"media",acc:"video/mp4"}],["thumb","Miniatura","file",{b:"media",acc:"image/*"}],PUB]}],
  hero:["Imagem principal","image"],
+ bgstudent:["Fundo da área de alunos","image"],
+ sbg:["Fundo da área de alunos","image"],
  contacts:["Gestão de contactos","contact",{key:"contact",f:[["whatsapp","WhatsApp (só números, com indicativo)"],["email","Email"],["phone","Telefone"],["facebook","Facebook (https://…)"],["instagram","Instagram (https://…)"],["linkedin","LinkedIn (https://…)"],["youtube","YouTube (https://…)"]]}],
  config:["Configurações","sliders-horizontal",{key:"site",f:[["slogan","Slogan do rodapé"],["academyIntro","Introdução da página de cursos"],["payment","Instruções de pagamento (IBAN, referência, Multicaixa Express…)"]]}]
 };
@@ -104,7 +106,7 @@ Object.entries(SEC).forEach(([k,s])=>{const b=E("button");b.type="button";b.appe
 async function go(k){cur=k;editId=null;say("");const s=SEC[k];$("#ttl").textContent=s[0];
  document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.k===k));
  const body=$("#body");body.textContent="A carregar…";
- if(k==="dashboard")await dash();else if(k==="hero")await hero();else if(k==="students")await students();else if(k==="requests")await requests();else if(k==="certs")await certificates();else if(s[2].key)await settings(s[2]);else await manager(s[2]);
+ if(k==="dashboard")await dash();else if(k==="hero")await hero();else if(k==="bgstudent")await studentBg();else if(k==="sbg")await studentBg();else if(k==="students")await students();else if(k==="requests")await requests();else if(k==="certs")await certificates();else if(s[2].key)await settings(s[2]);else await manager(s[2]);
  icons()}
 /* dashboard */
 async function dash(){const body=$("#body");body.textContent="";const g=E("div","kpis");
@@ -214,6 +216,48 @@ async function settings(s){const {data}=await sb.from("site_settings").select("v
  const b=E("button","btn","Guardar");b.type="submit";f.append(b);body.append(f);
  f.onsubmit=async e=>{e.preventDefault();const n={};for(const[k]of s.f){const x=$("#s_"+k).value.trim();if(["facebook","instagram","linkedin","youtube"].includes(k)&&x&&!x.startsWith("https://")){say("As redes sociais devem começar por https://");return}n[k]=k==="whatsapp"?x.replace(/\D/g,""):x}
   const {error}=await sb.from("site_settings").upsert({key:s.key,value:n,updated_at:new Date().toISOString()});say(error?"Não foi possível guardar: "+error.message:"Guardado.")}}
+/* fundo da área de alunos (fotografia) */
+async function studentBg(){
+ const body=$("#body");body.textContent="";
+ const {data}=await sb.from("site_settings").select("value").eq("key","student_bg").maybeSingle();const v=data?data.value:{};
+ const w=E("div","two"),f=E("form","box");f.noValidate=true;
+ f.append(E("h3","","Fotografia de fundo"));
+ const d1=E("div"),l1=E("label","","Escolher fotografia (do telemóvel ou computador)"),fi=E("input");fi.type="file";fi.accept="image/*";fi.id="sbg_f";l1.htmlFor="sbg_f";d1.append(l1,fi);
+ const note=E("p","note","A fotografia é reduzida para 1920 px e aparece suavizada por trás do conteúdo, para não atrapalhar a leitura. Use uma imagem sem texto importante.");
+ const sv=E("button","btn","Guardar fundo");sv.type="submit";
+ const rm=E("button","btn r","Remover fundo");rm.type="button";
+ f.append(d1,note,sv,rm);
+ const p=E("div","box"),pv=E("div","pv"),im=E("img");im.alt="Pré-visualização do fundo";if(v.url)im.src=v.url;pv.append(im);p.append(E("h3","","Pré-visualização"),pv);
+ fi.onchange=e=>{const b=e.target.files[0];if(b){im.src=URL.createObjectURL(b)}};
+ let blob=null;fi.addEventListener("change",()=>{blob=fi.files[0]||null});
+ f.onsubmit=async e=>{e.preventDefault();let url=v.url||"";
+  if(blob){say("A carregar a fotografia…");
+   const b=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1920/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);c.toBlob(x=>x?res(x):rej(),"image/jpeg",.85)};i.onerror=rej;i.src=URL.createObjectURL(blob)});
+   const path="student-bg-"+Date.now()+".jpg",{error}=await sb.storage.from("media").upload(path,b,{contentType:"image/jpeg"});
+   if(error){say("Não foi possível carregar a imagem: "+error.message);return}
+   url=sb.storage.from("media").getPublicUrl(path).data.publicUrl}
+  if(!url){say("Escolha primeiro uma fotografia.");return}
+  const {error}=await sb.from("site_settings").upsert({key:"student_bg",value:{url},updated_at:new Date().toISOString()});
+  say(error?"Não foi possível guardar: "+error.message:"Fundo guardado. Abra a área de alunos para ver.");if(!error){v.url=url;blob=null}};
+ rm.onclick=async()=>{if(!confirm("Remover a fotografia de fundo?"))return;const {error}=await sb.from("site_settings").delete().eq("key","student_bg");say(error?"Não foi possível remover: "+error.message:"Fundo removido.");if(!error){im.removeAttribute("src");v.url=""}};
+ w.append(f,p);body.append(w)}
+/* fundo da área de alunos */
+async function studentBg(){const {data}=await sb.from("site_settings").select("value").eq("key","student_bg").maybeSingle(),v=data?data.value:{};let blob=null;
+ const body=$("#body");body.textContent="";const w=E("div","two"),f=E("form","box"),p=E("div","box");f.noValidate=true;
+ f.innerHTML='<div><label for="bf">Fotografia de fundo (do telemóvel ou computador)</label><input id="bf" type="file" accept="image/*"></div><div class="note">Use uma imagem larga (por exemplo, 1600 px). O fundo fica por trás de uma névoa, para o texto continuar legível.</div>';
+ const sv=E("button","btn","Guardar e publicar"),rm=E("button","btn r","Remover fundo");sv.type="submit";rm.type="button";f.append(sv,rm);
+ const pv=E("div","pv"),im=E("img");im.alt="Pré-visualização";pv.append(im);p.append(E("h3","","Pré-visualização"),pv);w.append(f,p);body.append(w);
+ if(v.url)im.src=v.url;
+ $("#bf").onchange=e=>{blob=e.target.files[0];if(blob)im.src=URL.createObjectURL(blob)};
+ f.onsubmit=async e=>{e.preventDefault();let url=v.url||"";
+  if(blob){say("A carregar…");const b=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);c.toBlob(x=>x?res(x):rej(),"image/jpeg",.82)};i.onerror=rej;i.src=URL.createObjectURL(blob)});
+   const path="bg-student-"+Date.now()+".jpg";const {error}=await sb.storage.from("media").upload(path,b,{contentType:"image/jpeg"});if(error){say("Não foi possível carregar a imagem: "+error.message);return}
+   url=sb.storage.from("media").getPublicUrl(path).data.publicUrl}
+  if(!url){say("Escolha primeiro uma fotografia.");return}
+  const {error}=await sb.from("site_settings").upsert({key:"student_bg",value:{url},updated_at:new Date().toISOString()});
+  say(error?"Não foi possível guardar: "+error.message:"Fundo guardado. Atualize a área de alunos para o ver.");if(!error){v.url=url;blob=null}};
+ rm.onclick=async()=>{if(!confirm("Remover o fundo da área de alunos?"))return;const {error}=await sb.from("site_settings").delete().eq("key","student_bg");
+  say(error?"Não foi possível remover: "+error.message:"Fundo removido.");if(!error){v.url="";im.removeAttribute("src");blob=null}}}
 /* imagem principal */
 async function hero(){const {data}=await sb.from("site_settings").select("value").eq("key","hero").maybeSingle(),v=data?data.value:{};let blob=null;
  const body=$("#body");body.textContent="";const w=E("div","two"),f=E("form","box"),p=E("div","box");f.noValidate=true;
